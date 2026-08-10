@@ -1,9 +1,7 @@
 import TeamCard from "../components/TeamCard";
 
 import numaan from "../assets/team/numaan.jpg";
-import luqman from "../assets/team/luqman.jpg";
-import raza from "../assets/team/raza.jpg";
-
+import ibtism from "../assets/team/ibtismsuhaff.jpg";
 export default function Team() {
   return (
     <section className="team-hero">
@@ -15,7 +13,7 @@ export default function Team() {
           A small, focused team driven by engineering discipline,
           curiosity, and long-term thinking and a burning passion to build.
           <br></br>
-          We have Numaan - the Builder, Luqmaan - the Banker and Raza - the Balancer.
+          We have Numaan - the Builder and Ibtism - the AI Engineer.
         </p>
 
         <div className="team-glow-divider" />
@@ -46,17 +44,10 @@ export default function Team() {
         />
 
         <TeamCard
-          name="Luqmaan Hyder"
+          name="Ibtism Gul"
           role="Co-founder & CFO"
-          image={luqman}
-          slug="luqman"
-        />
-
-        <TeamCard
-          name="Raza Momin"
-          role="Co-founder & COO"
-          image={raza}
-          slug="raza"
+          image={ibtism}
+          slug="ibtism"
         />
       </div>
 

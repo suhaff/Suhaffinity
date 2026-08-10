@@ -3,8 +3,7 @@ import { useEffect } from "react";
 
 /* IMPORT IMAGES (VITE-SAFE) */
 import numaanImg from "../assets/team/numaan.jpg";
-import luqmanImg from "../assets/team/luqman.jpg";
-import razaImg from "../assets/team/raza.jpg";
+import ibtismImg from "../assets/team/ibtismsuhaff.jpg";
 
 /* ===============================
    TEAM DATA
@@ -32,43 +31,24 @@ const members = {
     }
   },
 
-  luqman: {
-    name: "Luqmaan Hyder",
+  ibtism: {
+    name: "Ibtism Gul",
     role: "Co-founder & CFO",
-    image: luqmanImg,
+    image: ibtismImg,
     intro:
-      "A computer science student who is a strategic thinker focused on financial planning, sustainability, and operational structure. I know how to use money so that it works for us.",
+      "AI Engineer and Universiti Malaya graduate with a background in Artificial Intelligence and Machine Learning. I bring technical depth, industry experience, and a data-driven perspective to Suhaffinity's growth and financial strategy.",
     about: [
-      "I played a critical role in shaping the long-term stability of Suhaffinity. With a strong focus on financial discipline and strategic planning, I ensure that innovation is supported by sustainable execution.",
-      "My perspective bridges ambition with realism, enabling the team to pursue bold ideas without losing operational clarity. I know ideas can somehow feel overwhelming, but with the right financial structure and guidance anything is possible. I will take your ideas, no matter how big they are and turn them into reality."
+      "Ibtism Gul is an AI Engineer and a graduate of Universiti Malaya, where she completed her Bachelor's in Artificial Intelligence and Machine Learning. She combines engineering expertise with a structured, analytical approach to business and growth.",
+      "At Suhaffinity, Ibtism contributes to both strategic leadership and financial direction, helping the company make sustainable decisions while keeping technology and long-term growth at the center."
     ],
     experience:
-      "My experience includes financial modeling, project planning, budgeting, and organizational strategy. I love to create systems that solve problems. I work closely with engineering leadership to align technical goals with long-term business sustainability. All that says is, I know how to take your business to the next level.",
+      "Her professional experience includes working with TELUS International, alongside her academic and technical background in artificial intelligence and machine learning. She brings experience from the AI engineering space and a strong understanding of data-driven problem solving.",
     passion:
-      "I am passionate about building companies that last, companies where creativity, discipline, and responsibility coexist. I believe strong systems require both technical and financial intelligence and a way to regulate passion. If I had been Icarus's financial advisor, he would have never flown too close to the sun.",
+      "I am passionate about using technology and disciplined decision-making to build companies that can grow sustainably. I believe strong financial strategy should work hand in hand with technical innovation, allowing ambitious ideas to become practical, scalable products.",
     links: {
-      linkedin: "#",
-      email: "#"
-    }
-  },
-
-  raza: {
-    name: "Raza Momin",
-    role: "Co-founder & COO",
-    image: razaImg,
-    intro:
-      "A computer science student with operations-focused leader abilities ensuring execution, coordination, and delivery across teams. The glue that holds everything together.",
-    about: [
-      "I oversee operations and execution at Suhaffinity, translating vision into action. I ensure that projects move efficiently from idea to implementation without sacrificing quality.",
-      "My role is central to maintaining alignment between planning, development, and delivery. I believe in quality over quantity, and I work to create processes that enable engineers to focus on what they do best — building great software."
-    ],
-    experience:
-      "With experience in operations management, coordination, and workflow optimization, I focus on removing friction from processes and enabling engineers to do their best work. I make sure that all parts of the organization work together seamlessly to deliver high-quality results on time.",
-    passion:
-      "I am driven by structure, clarity, and efficiency. I am passionate about building environments where teams collaborate smoothly and complex systems remain manageable. I have a great deal of experience in UI/UX design as well, ensuring that user needs are always front and center. If I were in charge of Icarus's flight plan, he would know if he was flying too high or too low at all times.",
-    links: {
-      linkedin: "#",
-      email: "#"
+      website: "https://ibtismsuhaff.xyz",
+      linkedin: "https://www.linkedin.com/in/ibtismgul",
+      github: "https://github.com/ibtismgul1"
     }
   }
 };

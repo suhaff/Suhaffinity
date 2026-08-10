@@ -71,9 +71,8 @@ teams organize tasks, track progress, and improve productivity through a simple 
 
 ## Team Members
 
-- Numaan Suhaff – Founder and Software Developer
-- Luqman Hyder Bhat – Backend Developer
-- Raza Momin – UI/UX Designer
+- Numaan Suhaff – Founder & CEO
+- Ibtism Gul – Co-founder & CFO | AI Engineer
 
 ---
 
