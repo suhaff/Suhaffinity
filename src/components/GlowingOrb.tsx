@@ -5,11 +5,9 @@ import * as THREE from "three";
 export default function GlowingOrb() {
   const group = useRef<THREE.Group>(null!);
 
-  const rings = [
-    useRef<THREE.Mesh>(null!),
-    useRef<THREE.Mesh>(null!),
-    useRef<THREE.Mesh>(null!)
-  ];
+  const ring1 = useRef<THREE.Mesh>(null!);
+  const ring2 = useRef<THREE.Mesh>(null!);
+  const ring3 = useRef<THREE.Mesh>(null!);
 
   const [hovered, setHovered] = useState(false);
 
@@ -20,9 +18,9 @@ export default function GlowingOrb() {
 
     group.current.rotation.y += hovered ? 0.0025 : 0.001;
 
-    rings[0].current.rotation.x += speed;
-    rings[1].current.rotation.y -= speed * 0.9;
-    rings[2].current.rotation.z += speed * 1.1;
+    ring1.current.rotation.x += speed;
+    ring2.current.rotation.y -= speed * 0.9;
+    ring3.current.rotation.z += speed * 1.1;
 
     const baseScale = 1.8;
     
@@ -68,19 +66,19 @@ export default function GlowingOrb() {
       </mesh>
 
       {/* RING 1 – WHITE (EQUATOR) */}
-      <mesh ref={rings[0]} rotation={[Math.PI / 2, 0, 0]}>
+      <mesh ref={ring1} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[1.1, 0.035, 16, 160]} />
         <meshStandardMaterial emissive="#ffffff" emissiveIntensity={0.9} />
       </mesh>
 
       {/* RING 2 – ORANGE */}
-      <mesh ref={rings[1]} rotation={[0, Math.PI / 3, 0]}>
+      <mesh ref={ring2} rotation={[0, Math.PI / 3, 0]}>
         <torusGeometry args={[1.25, 0.03, 16, 160]} />
         <meshStandardMaterial emissive="#ff8c00" emissiveIntensity={1.1} />
       </mesh>
 
       {/* RING 3 – WHITE (TILTED) */}
-      <mesh ref={rings[2]} rotation={[Math.PI / 4, 0, Math.PI / 4]}>
+      <mesh ref={ring3} rotation={[Math.PI / 4, 0, Math.PI / 4]}>
         <torusGeometry args={[1.4, 0.025, 16, 160]} />
         <meshStandardMaterial emissive="#ffffff" emissiveIntensity={0.8} />
       </mesh>

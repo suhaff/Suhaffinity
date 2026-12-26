@@ -1,4 +1,7 @@
-import OrbScene from "./OrbScene";
+import { lazy, Suspense } from "react";
+
+// Three.js is large, so load it after the hero text is on screen
+const OrbScene = lazy(() => import("./OrbScene"));
 
 export default function Hero() {
   return (
@@ -27,7 +30,9 @@ export default function Hero() {
       </div>
 
       <div className="hero-right">
-        <OrbScene />
+        <Suspense fallback={null}>
+          <OrbScene />
+        </Suspense>
       </div>
     </section>
   );

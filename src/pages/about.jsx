@@ -55,7 +55,8 @@ export default function About() {
               src="/videos/about-suhaffinity.mp4"
               controls
               playsInline
-              preload="metadata"
+              preload="none"
+              poster="/videos/about-suhaffinity-poster.jpg"
             />
 
             {/* OPTION B: YouTube / Vimeo (use instead of video tag)
