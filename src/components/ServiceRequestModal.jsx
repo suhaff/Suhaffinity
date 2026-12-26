@@ -1,5 +1,6 @@
 import emailjs from "@emailjs/browser";
 import { useState } from "react";
+import { validateForm } from "../utils/validateForm";
 
 export default function ServiceRequestModal({ open, service, onClose }) {
   const [loading, setLoading] = useState(false);
@@ -8,6 +9,8 @@ export default function ServiceRequestModal({ open, service, onClose }) {
 
   const sendEmail = async (e) => {
     e.preventDefault();
+    if (!validateForm(e.currentTarget)) return;
+
     setLoading(true);
 
     try {
@@ -16,7 +19,7 @@ export default function ServiceRequestModal({ open, service, onClose }) {
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
           service,
-          name: e.target.name.value,
+          name: e.target.elements.name.value.trim(),
           email: e.target.email.value,
         },
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
@@ -34,12 +37,23 @@ export default function ServiceRequestModal({ open, service, onClose }) {
 
   return (
     <div className="modal-overlay">
-      <form className="service-modal" onSubmit={sendEmail}>
+      <form className="service-modal" onSubmit={sendEmail} noValidate>
         <h2 className="service-modal-title">{service}</h2>
 
         <div className="service-modal-fields">
-          <input name="name" placeholder="Your name" required />
-          <input name="email" type="email" placeholder="Your email" required />
+          <input
+            name="name"
+            placeholder="Your name"
+            data-error="Please enter your name."
+            required
+          />
+          <input
+            name="email"
+            type="email"
+            placeholder="Your email"
+            data-error="Please enter a valid email address."
+            required
+          />
         </div>
 
         <div className="service-modal-actions">

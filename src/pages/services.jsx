@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import ServiceRequestModal from "../components/ServiceRequestModal";
 import InterestModal from "../components/InterestModal";
 import CustomDemandModal from "../components/CustomDemandModal";
+import { validateForm } from "../utils/validateForm";
 
 export default function Services() {
   const [serviceModal, setServiceModal] = useState(null);
@@ -12,6 +13,11 @@ export default function Services() {
   // Custom Demand shared state
   const [customDescription, setCustomDescription] = useState("");
   const [customBudget, setCustomBudget] = useState("");
+
+  const openCustomModal = (e) => {
+    e.preventDefault();
+    if (validateForm(e.currentTarget)) setCustomModal(true);
+  };
 
   return (
     <>
@@ -114,18 +120,21 @@ export default function Services() {
 
           <form
             className="custom-form"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={openCustomModal}
+            noValidate
           >
             <textarea
               placeholder="Describe your project requirements..."
               value={customDescription}
               onChange={(e) => setCustomDescription(e.target.value)}
+              data-error="Please describe your project."
               required
             />
 
             <select
               value={customBudget}
               onChange={(e) => setCustomBudget(e.target.value)}
+              data-error="Please choose a budget range."
               required
             >
               <option value="">Expected budget range</option>
@@ -135,9 +144,7 @@ export default function Services() {
               <option>$7,000+</option>
             </select>
 
-            <button type="button" onClick={() => setCustomModal(true)}>
-              Submit Request
-            </button>
+            <button type="submit">Submit Request</button>
           </form>
         </div>
       </section>
