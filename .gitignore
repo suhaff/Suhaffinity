@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment files (copy .env.example to .env)
+.env
+.env.*
+!.env.example
+
+# Documents and office lock files
+*.docx
+*.pdf
+.~lock.*
+~$*
