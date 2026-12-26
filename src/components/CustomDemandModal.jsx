@@ -1,5 +1,6 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { validateForm } from "../utils/validateForm";
 
 export default function CustomDemandModal({
   open,
@@ -8,7 +9,7 @@ export default function CustomDemandModal({
   budget,
 }) {
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
+  const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
   if (!open) return null;
@@ -20,11 +21,7 @@ export default function CustomDemandModal({
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (loading) return;
-
-    if (!name || !contact) {
-      alert("Please enter your name and email.");
-      return;
-    }
+    if (!validateForm(e.currentTarget)) return;
 
     setLoading(true);
 
@@ -33,9 +30,12 @@ export default function CustomDemandModal({
         SERVICE_ID,
         TEMPLATE_ID,
         {
-          name,
-          contact,
-          description,
+          name: name.trim(),
+          email,
+          // Same address under the old name, in case the EmailJS template
+          // still uses {{contact}}. Remove once the template uses {{email}}.
+          contact: email,
+          description: description.trim(),
           budget,
           service: "Custom Demand",
         },
@@ -45,7 +45,7 @@ export default function CustomDemandModal({
       alert("We will contact you shortly regarding your request.");
 
       setName("");
-      setContact("");
+      setEmail("");
       onClose();
     } catch (err) {
       console.error("EmailJS error:", err);
@@ -60,20 +60,22 @@ export default function CustomDemandModal({
       <div className="modal-card amber-glow">
         <h2 className="modal-title">Custom Demand</h2>
 
-        <form onSubmit={handleSubmit} className="modal-form">
+        <form onSubmit={handleSubmit} className="modal-form" noValidate>
           <input
             type="text"
             placeholder="Your name"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            data-error="Please enter your name."
             required
           />
 
           <input
             type="email"
             placeholder="Your email"
-            value={contact}
-            onChange={(e) => setContact(e.target.value)}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            data-error="Please enter a valid email address."
             required
           />
 

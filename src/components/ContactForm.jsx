@@ -1,11 +1,13 @@
 import { useRef } from "react";
 import emailjs from "emailjs-com";
+import { validateForm } from "../utils/validateForm";
 
 const ContactForm = () => {
   const formRef = useRef();
 
   const sendEmail = (e) => {
     e.preventDefault();
+    if (!validateForm(e.currentTarget)) return;
 
     emailjs
       .sendForm(
@@ -25,11 +27,12 @@ const ContactForm = () => {
   };
 
   return (
-    <form ref={formRef} onSubmit={sendEmail} className="footer-form">
+    <form ref={formRef} onSubmit={sendEmail} className="footer-form" noValidate>
       <input
         type="text"
         name="name"
         placeholder="Your name"
+        data-error="Please enter your name."
         required
       />
 
@@ -37,12 +40,14 @@ const ContactForm = () => {
         type="email"
         name="email"
         placeholder="Your email"
+        data-error="Please enter a valid email address."
         required
       />
 
       <textarea
         name="message"
         placeholder="Your message"
+        data-error="Please enter your message."
         rows="4"
         required
       />
